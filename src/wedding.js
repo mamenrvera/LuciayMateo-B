@@ -38,7 +38,7 @@ export const wedding = {
     'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85',
     'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1000&q=85',
     'https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1200&q=85',
-    'https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?auto=format&fit=crop&w=1000&q=85'
+    'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=85'
   ],
   dressCode: 'Cóctel · jardín',
   dressDescription: 'Nos encantará veros elegantes y cómodos para disfrutar de un día al aire libre. Para ellas, vestido midi o conjunto especial; para ellos, traje ligero. El suelo es de jardín: mejor dejar los tacones de aguja en casa.',
