@@ -3,7 +3,7 @@ import {
   ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, CalendarDays,
   Check, ChevronDown, ChevronLeft, ChevronRight, Clock3, Copy, ExternalLink,
   Heart, LockKeyhole, Mail, MapPin, Menu, Music2, Navigation, Pause, Play,
-  Send, Sparkles, Upload, Volume2, X
+  Coffee, Pencil, Send, Upload, Utensils, Volume2, Wine, X
 } from 'lucide-react';
 import { supabase } from './lib/supabase';
 import { wedding as defaultWedding } from './wedding';
@@ -49,7 +49,7 @@ function Header({ names }) {
 function Countdown({ date }) {
   const [remaining, setRemaining] = useState(() => getRemaining(date));
   useEffect(() => { const timer = setInterval(() => setRemaining(getRemaining(date)), 1000); return () => clearInterval(timer); }, [date]);
-  if (remaining.done) return <div className="countdown-done"><Sparkles size={18}/> ¡Hoy empieza nuestro siempre! <Sparkles size={18}/></div>;
+  if (remaining.done) return <div className="countdown-done"><Heart size={18}/> ¡Hoy empieza nuestro siempre! <Heart size={18}/></div>;
   return <div className="countdown-grid" aria-label="Cuenta atrás">
     {[['days', 'días'], ['hours', 'horas'], ['minutes', 'minutos'], ['seconds', 'segundos']].map(([key, label]) => <div className="count-unit" key={key}><strong>{String(remaining[key]).padStart(2, '0')}</strong><span>{label}</span></div>)}
   </div>;
@@ -122,7 +122,7 @@ function Story({ data }) {
   </section>;
 }
 
-const timelineIcons = { sun: Sparkles, rings: Heart, glass: Sparkles, plate: Heart, sparkle: Sparkles, music: Music2, star: Sparkles };
+const timelineIcons = { sun: Clock3, rings: Heart, glass: Wine, plate: Utensils, sparkle: Coffee, music: Music2, star: Music2 };
 function WeddingDay({ data }) {
   const calendarUrl = makeCalendarUrl(data);
   return <section className="day-section section-pad" id="dia">
@@ -130,7 +130,7 @@ function WeddingDay({ data }) {
     <div className="countdown-shell reveal"><p className="eyebrow">FALTAN</p><Countdown date={data.date}/></div>
     <div className="timeline-heading reveal"><p className="eyebrow">SÁBADO · {data.dateLabel}</p><h3>Así será <em>nuestro día</em></h3></div>
     <div className="day-timeline">
-      {data.timeline.map((item, index) => { const Icon = timelineIcons[item.icon] || Sparkles; return <article className="day-event reveal" key={`${item.time}-${item.title}`}>
+      {data.timeline.map((item, index) => { const Icon = timelineIcons[item.icon] || Clock3; return <article className="day-event reveal" key={`${item.time}-${item.title}`}>
         <div className="event-time">{item.time}</div><div className="event-line"><span className="event-dot"><Icon size={16} strokeWidth={1.2}/></span></div><div className="event-description"><h4>{item.title}</h4><p>{item.description}</p></div>
       </article>; })}
     </div>
@@ -283,7 +283,7 @@ function Admin({ data, onUpdate }) {
   return <AdminShell><div className="admin-dashboard"><div className="admin-top"><div><a className="text-link" href="/"><ArrowLeft size={14}/> Ver invitación</a><p className="eyebrow">PANEL DE ADMINISTRACIÓN</p><h1>Vuestro <em>día,</em><br/>a vuestra manera.</h1></div><button className="button-outline" onClick={signOut}>Cerrar sesión <ArrowUpRight size={14}/></button></div>
     <div className="admin-stats"><div><strong>{rsvps.length}</strong><span>respuestas recibidas</span></div><div><strong>{guestTotal}</strong><span>asistentes confirmados</span></div><div><strong>{rsvps.filter((r) => r.allergies).length}</strong><span>alergias / intolerancias</span></div><div><strong>{rsvps.filter((r) => r.transport).length}</strong><span>necesitan transporte</span></div></div>
     {error && <p className="form-error admin-notice">{error}</p>}{notice && <p className="admin-success"><Check size={15}/>{notice}</p>}{busy && <p className="admin-loading">Actualizando…</p>}
-    <div className="admin-grid"><section className="admin-panel admin-wide"><div className="admin-panel-heading"><div><p className="eyebrow">INVITACIÓN</p><h2>Editar contenido</h2></div><Sparkles size={19}/></div><p className="admin-help">Edita los campos, ubicaciones, cronología y fotografías sin tocar código. Recuerda guardar para publicar los cambios en la invitación.</p><form onSubmit={saveContent}><WeddingEditor value={data} onChange={(updated) => { onUpdate(updated); setConfigText(JSON.stringify(updated, null, 2)); }}/><details className="advanced-editor"><summary>Editor avanzado (JSON)</summary><textarea className="json-editor" value={configText} onChange={(e) => setConfigText(e.target.value)} spellCheck="false" aria-label="Configuración avanzada de la invitación"/></details><button className="button-dark" type="submit">Guardar cambios <Check size={15}/></button></form><div className="upload-box"><label className="upload-button"><Upload size={15}/> Subir fotografía<input type="file" accept="image/*" onChange={uploadFile}/></label><span>JPG, PNG o WebP · recomendamos imágenes optimizadas</span>{uploadUrl && <input className="uploaded-url" value={uploadUrl} readOnly onFocus={(e) => e.target.select()} aria-label="URL de imagen subida"/>}</div></section>
+     <div className="admin-grid"><section className="admin-panel admin-wide"><div className="admin-panel-heading"><div><p className="eyebrow">INVITACIÓN</p><h2>Editar contenido</h2></div><Pencil size={19}/></div><p className="admin-help">Edita los campos, ubicaciones, cronología y fotografías sin tocar código. Recuerda guardar para publicar los cambios en la invitación.</p><form onSubmit={saveContent}><WeddingEditor value={data} onChange={(updated) => { onUpdate(updated); setConfigText(JSON.stringify(updated, null, 2)); }}/><details className="advanced-editor"><summary>Editor avanzado (JSON)</summary><textarea className="json-editor" value={configText} onChange={(e) => setConfigText(e.target.value)} spellCheck="false" aria-label="Configuración avanzada de la invitación"/></details><button className="button-dark" type="submit">Guardar cambios <Check size={15}/></button></form><div className="upload-box"><label className="upload-button"><Upload size={15}/> Subir fotografía<input type="file" accept="image/*" onChange={uploadFile}/></label><span>JPG, PNG o WebP · recomendamos imágenes optimizadas</span>{uploadUrl && <input className="uploaded-url" value={uploadUrl} readOnly onFocus={(e) => e.target.select()} aria-label="URL de imagen subida"/>}</div></section>
       <section className="admin-panel"><div className="admin-panel-heading"><div><p className="eyebrow">CONFIRMACIONES</p><h2>Lista de invitados <span>({rsvps.length})</span></h2></div><button className="icon-button" onClick={() => exportCsv('rsvp')} aria-label="Exportar confirmaciones CSV"><ArrowDown size={17}/></button></div><button className="export-link" onClick={() => exportCsv('rsvp')}>Exportar CSV <ArrowDownRight size={14}/></button><div className="admin-table-wrap"><table><thead><tr><th>Invitado</th><th>Asistencia</th><th>Acompañantes</th><th>Detalles alimentarios</th><th>Transporte</th></tr></thead><tbody>{rsvps.map((r) => <tr key={r.id}><td>{r.guest_name}<small>{r.message}</small></td><td>{r.attending === 'yes' ? 'Sí' : 'No'}</td><td>{r.companions_count}{r.companion_names && <small>{r.companion_names}</small>}</td><td>{[r.allergy_details, r.dietary_preference !== 'Ninguna' && r.dietary_preference, r.dietary_needs].filter(Boolean).join(' · ') || '—'}</td><td>{r.transport ? 'Sí' : 'No'}</td></tr>)}</tbody></table>{!rsvps.length && <p className="empty-state">Aún no hay confirmaciones.</p>}</div></section>
       <section className="admin-panel"><div className="admin-panel-heading"><div><p className="eyebrow">BANDA SONORA</p><h2>Canciones sugeridas <span>({songs.length})</span></h2></div><Music2 size={18}/></div><button className="export-link" onClick={() => exportCsv('songs')}>Exportar CSV <ArrowDownRight size={14}/></button><div className="song-admin-list">{songs.map((song) => <div key={song.id}><Music2 size={15}/><p><strong>{song.song_title}</strong><span>{song.artist} · {song.guest_name}</span>{song.comment && <small>{song.comment}</small>}</p></div>)}{!songs.length && <p className="empty-state">Aún no hay canciones sugeridas.</p>}</div></section>
     </div><p className="admin-security"><LockKeyhole size={13}/> Datos privados visibles solo para administradores autorizados mediante RLS.</p></div></AdminShell>;
