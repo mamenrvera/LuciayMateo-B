@@ -37,7 +37,7 @@ function Header({ names }) {
   const [open, setOpen] = useState(false);
   const links = [['Nuestra historia', '#historia'], ['El gran día', '#dia'], ['Ubicaciones', '#lugar'], ['RSVP', '#rsvp']];
   return <header className="site-header">
-    <a className="brand" href="#inicio" aria-label="Volver al inicio">{names.split(' & ').map((part) => part.trim().charAt(0)).join('')}<span>✳</span></a>
+    <a className="brand" href="#inicio" aria-label="Volver al inicio">{names.split(' & ').map((part) => part.trim().charAt(0)).join('')}</a>
     <nav className={open ? 'main-nav nav-open' : 'main-nav'} aria-label="Navegación principal">
       {links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
       <a href="#rsvp" className="nav-cta" onClick={() => setOpen(false)}>Confirma tu asistencia <ArrowUpRight size={14}/></a>
@@ -92,7 +92,7 @@ function EnvelopeIntro({ data }) {
   function openEnvelope() { setOpening(true); window.setTimeout(() => setVisible(false), 1050); }
   return <div className={`envelope-screen ${opening ? 'envelope-opening' : ''}`} role="dialog" aria-modal="true" aria-label="Invitación de boda">
     <p className="eyebrow">UNA INVITACIÓN PARA TI</p>
-    <div className="envelope-scene"><div className="letter-card"><span>CON MUCHO CARIÑO</span><strong>{data.names}</strong><small>{data.dateLabel}</small></div><div className="envelope-back"/><div className="envelope-flap"/><div className="envelope-front"/><button className="wax-seal" onClick={openEnvelope} aria-label="Abrir la invitación"><span>{data.shortNames}</span><i>✳</i></button></div>
+    <div className="envelope-scene"><div className="letter-card"><span>CON MUCHO CARIÑO</span><strong>{data.names}</strong><small>{data.dateLabel}</small></div><div className="envelope-back"/><div className="envelope-flap"/><div className="envelope-front"/><button className="wax-seal" onClick={openEnvelope} aria-label="Abrir la invitación"><span>{data.shortNames}</span></button></div>
     <button className="envelope-open-link" onClick={openEnvelope}>Abrir invitación <ArrowDown size={14}/></button>
     <button className="envelope-skip" onClick={() => setVisible(false)}>Ver invitación directamente</button>
   </div>;
@@ -149,7 +149,7 @@ function Location({ data }) {
         <div className="mini-map"><iframe title={`Mapa de ${data.name}`} src={`https://maps.google.com/maps?q=${encodeURIComponent(data.address)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade"/></div>
       </div>
     </div>
-    <p className="location-footnote"><span>✳</span> Todo sucede en el mismo lugar: ceremonia, cóctel, banquete y baile. <span>✳</span></p>
+    <p className="location-footnote">Todo sucede en el mismo lugar: ceremonia, cóctel, banquete y baile.</p>
   </section>;
 }
 
@@ -196,12 +196,12 @@ function RSVP({ data }) {
   if (status === 'success') return <section className="rsvp-section section-pad" id="rsvp"><div className="rsvp-success"><span className="success-seal"><Check size={26}/></span><p className="eyebrow">RESPUESTA RECIBIDA</p><h2 className="display-title">Gracias por<br/><em>acompañarnos.</em></h2><p>Tu respuesta ya está con nosotros. Nos hace muchísima ilusión compartir este día contigo.</p><span className="signature">Con cariño, {data.names}</span></div></section>;
   return <section className="rsvp-section section-pad" id="rsvp"><div className="rsvp-layout"><div className="rsvp-aside reveal"><p className="eyebrow">NO TE QUEDES SIN DECIRNOS</p><h2 className="display-title">¿Vienes a<br/><em>celebrarlo?</em></h2><p>Nos encantará saber si puedes acompañarnos. Confírmanos antes del <strong>15 de agosto</strong>, por favor.</p><Divider label="nos vemos pronto"/><p className="rsvp-aside-note">Rellena el formulario por cada invitación familiar. Toda la información sobre alergias y necesidades alimentarias se tratará de forma privada.</p><span className="rsvp-big-date">18<span>·</span>09<span>·</span>27</span><Botanical className="rsvp-leaf"/></div>
     <form className="rsvp-form reveal" onSubmit={submit}>
-      <div className="form-heading"><span>01</span><div><h3>Confirma tu asistencia</h3><p>Los campos marcados con * son obligatorios.</p></div></div>
-      <label className="field-label">Nombre y apellidos *<input name="guest_name" value={form.guest_name} onChange={update} placeholder="Tu nombre completo" autoComplete="name" required maxLength={120}/></label>
-      <fieldset className="attendance-field"><legend>¿Podrás acompañarnos? *</legend><div className="radio-options"><label className={form.attending === 'yes' ? 'radio-card selected' : 'radio-card'}><input type="radio" name="attending" value="yes" checked={form.attending === 'yes'} onChange={update}/><span className="radio-dot"/>¡Sí, allí estaré!</label><label className={form.attending === 'no' ? 'radio-card selected' : 'radio-card'}><input type="radio" name="attending" value="no" checked={form.attending === 'no'} onChange={update}/><span className="radio-dot"/>No podré asistir</label></div></fieldset>
+      <div className="form-heading"><span>01</span><div><h3>Confirma tu asistencia</h3><p>Rellena los campos obligatorios para continuar.</p></div></div>
+      <label className="field-label">Nombre y apellidos<input name="guest_name" value={form.guest_name} onChange={update} placeholder="Tu nombre completo" autoComplete="name" required maxLength={120}/></label>
+      <fieldset className="attendance-field"><legend>¿Podrás acompañarnos?</legend><div className="radio-options"><label className={form.attending === 'yes' ? 'radio-card selected' : 'radio-card'}><input type="radio" name="attending" value="yes" checked={form.attending === 'yes'} onChange={update}/><span className="radio-dot"/>¡Sí, allí estaré!</label><label className={form.attending === 'no' ? 'radio-card selected' : 'radio-card'}><input type="radio" name="attending" value="no" checked={form.attending === 'no'} onChange={update}/><span className="radio-dot"/>No podré asistir</label></div></fieldset>
       {form.attending === 'yes' && <>
         <label className="field-label">¿Cuántas personas vienen contigo?<select name="companions_count" value={form.companions_count} onChange={update}><option value="0">Solo yo</option>{[1,2,3,4,5].map((n) => <option value={n} key={n}>{n} {n === 1 ? 'acompañante' : 'acompañantes'}</option>)}</select></label>
-        {Number(form.companions_count) > 0 && <label className="field-label conditional-field">Nombre de tus acompañantes *<input name="companion_names" value={form.companion_names} onChange={update} placeholder="Nombre y apellidos" required maxLength={300}/></label>}
+        {Number(form.companions_count) > 0 && <label className="field-label conditional-field">Nombre de tus acompañantes<input name="companion_names" value={form.companion_names} onChange={update} placeholder="Nombre y apellidos" required maxLength={300}/></label>}
         <fieldset className="check-field"><legend>¿Tienes alguna alergia o intolerancia?</legend><label className="check-row"><input type="checkbox" name="allergies" checked={form.allergies} onChange={update}/><span className="custom-check"><Check size={13}/></span>Sí, cuéntanos cuál</label>{form.allergies && <textarea className="conditional-field" name="allergy_details" value={form.allergy_details} onChange={update} placeholder="Alergias o intolerancias" required maxLength={500}/>}</fieldset>
         <label className="field-label">¿Sigues alguna dieta especial?<select name="dietary_preference" value={form.dietary_preference} onChange={update}><option>Ninguna</option><option>Vegetariana</option><option>Vegana</option><option>Sin gluten</option><option>Otra</option></select></label>
         {form.dietary_preference === 'Otra' && <label className="field-label conditional-field">¿Cuál?<input name="dietary_other" value={form.dietary_other} onChange={update} placeholder="Indica tu dieta" required maxLength={150}/></label>}
@@ -210,7 +210,6 @@ function RSVP({ data }) {
       </>}
       <label className="field-label">¿Quieres dejarnos un mensaje? <textarea name="message" value={form.message} onChange={update} placeholder="Nos encantará leerte…" maxLength={1000}/></label>
       {error && <p className="form-error" role="alert">{error}</p>}
-      {!supabase && <p className="form-warning">La recepción online está pendiente de configuración. No se guardará ninguna respuesta hasta conectar Supabase.</p>}
       <button className="button-dark submit-button" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Enviando…' : 'Enviar confirmación'} <Send size={15}/></button>
       <p className="privacy-note"><LockKeyhole size={12}/> Tus datos se utilizarán únicamente para organizar la boda.</p>
     </form></div></section>;
@@ -236,7 +235,7 @@ function MessageIcon() { return <Send size={14}/>; }
 
 function Footer({ data }) {
   const [musicOn, setMusicOn] = useState(false);
-  return <footer className="site-footer"><div className="footer-top"><a className="footer-monogram" href="#inicio">{data.shortNames}<span>✳</span></a><div className="footer-names">{data.names}<small>{data.dateLabel}</small></div><a className="back-top" href="#inicio">Volver arriba <ArrowUp size={14}/></a></div><div className="footer-bottom"><span>HECHO CON AMOR · {new Date().getFullYear()}</span><div className="footer-controls">{data.musicUrl && <button onClick={() => { const audio = document.getElementById('ambient-audio'); if (musicOn) audio.pause(); else audio.play(); setMusicOn(!musicOn); }} aria-label={musicOn ? 'Desactivar música' : 'Activar música'}>{musicOn ? <Pause size={13}/> : <Volume2 size={14}/>} Música {musicOn ? 'activada' : 'opcional'}</button>}<a href="/admin" className="admin-link">Acceso privado</a></div><span>CON TODO NUESTRO CARIÑO</span></div>{data.musicUrl && <audio id="ambient-audio" src={data.musicUrl} loop/>}</footer>;
+  return <footer className="site-footer"><div className="footer-top"><a className="footer-monogram" href="#inicio">{data.shortNames}</a><div className="footer-names">{data.names}<small>{data.dateLabel}</small></div><a className="back-top" href="#inicio">Volver arriba <ArrowUp size={14}/></a></div><div className="footer-bottom"><span>HECHO CON AMOR · {new Date().getFullYear()}</span><div className="footer-controls">{data.musicUrl && <button onClick={() => { const audio = document.getElementById('ambient-audio'); if (musicOn) audio.pause(); else audio.play(); setMusicOn(!musicOn); }} aria-label={musicOn ? 'Desactivar música' : 'Activar música'}>{musicOn ? <Pause size={13}/> : <Volume2 size={14}/>} Música {musicOn ? 'activada' : 'opcional'}</button>}<a href="/admin" className="admin-link">Acceso privado</a></div><span>CON TODO NUESTRO CARIÑO</span></div>{data.musicUrl && <audio id="ambient-audio" src={data.musicUrl} loop/>}</footer>;
 }
 
 function MainSite({ data }) {

@@ -1,0 +1,9 @@
+@media (max-width: 680px) {
+  .rsvp-big-date {
+    position: static;
+    right: auto;
+    bottom: auto;
+    margin-top: 20px;
+    font-size: 30px;
+  }
+}
