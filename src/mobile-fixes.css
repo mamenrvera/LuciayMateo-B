@@ -1,3 +1,10 @@
+/* Retira los asteriscos decorativos que adornaban el marco de portada. */
+.hero-frame::before,
+.hero-frame::after {
+  content: none;
+  display: none;
+}
+
 @media (max-width: 680px) {
   .rsvp-big-date {
     position: static;
