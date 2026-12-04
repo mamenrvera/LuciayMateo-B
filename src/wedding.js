@@ -53,11 +53,7 @@ export const wedding = {
     { question: '¿A qué hora debo llegar?', answer: 'La ceremonia empieza a las 12:30. Os recomendamos llegar con 20 minutos de antelación para encontrar vuestro sitio con calma.' },
     { question: '¿Hay alojamiento cerca?', answer: 'Hay hoteles en Pozuelo y en el centro de Madrid. Si necesitas recomendaciones, escríbenos y te ayudamos encantados.' },
     { question: '¿Puedo acudir con niños?', answer: '¡Claro! Cuéntanos cuántos os acompañan y sus edades en el apartado de comentarios.' },
-    { question: '¿Qué pasa si tengo alguna alergia?', answer: 'Indícalo en el formulario de confirmación. Compartiremos esta información de forma privada con el equipo de cocina.' },
-    { question: '¿A quién puedo contactar si tengo dudas?', answer: 'Puedes escribir a nuestra persona de confianza, Mamen, en el teléfono que aparece al final de la invitación.' }
+    { question: '¿Qué pasa si tengo alguna alergia?', answer: 'Indícalo en el formulario de confirmación. Compartiremos esta información de forma privada con el equipo de cocina.' }
   ],
-  contactName: 'Mamen · coordinación y diseño web',
-  contactPhone: '',
-  contactEmail: 'hola@nuestraboda.es',
   musicUrl: ''
 };

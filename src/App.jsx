@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, CalendarDays,
   Check, ChevronDown, ChevronLeft, ChevronRight, Clock3, Copy, ExternalLink,
-  Heart, LockKeyhole, Mail, MapPin, Menu, Music2, Navigation, Pause, Play,
+  Heart, LockKeyhole, MapPin, Menu, Music2, Navigation, Pause, Play,
   Coffee, Pencil, Send, Upload, Utensils, Volume2, Wine, X
 } from 'lucide-react';
 import { supabase } from './lib/supabase';
@@ -228,11 +228,6 @@ function FAQ({ data }) {
   return <section className="faq-section section-pad" id="faq"><div className="faq-heading reveal"><p className="eyebrow">ANTES DEL GRAN DÍA</p><h2 className="display-title">Por si acaso,<br/><em>os contamos.</em></h2><p>Resolvemos algunas dudas para que solo tengáis que preocuparos de disfrutar.</p></div><div className="faq-list reveal">{data.map((item, index) => <div className={`faq-item ${open === index ? 'faq-open' : ''}`} key={item.question}><button aria-expanded={open === index} onClick={() => setOpen(open === index ? -1 : index)}><span className="faq-number">0{index + 1}</span><strong>{item.question}</strong><ChevronDown size={17}/></button>{open === index && <p>{item.answer}</p>}</div>)}</div></section>;
 }
 
-function Contact({ data }) {
-  return <section className="contact-section section-pad" id="contacto"><div className="contact-inner reveal"><p className="eyebrow">SIEMPRE CERCA</p><h2 className="display-title">¿Una duda?<br/><em>Estamos aquí.</em></h2><p>Para cualquier pregunta o detalle de última hora, puedes contactar con:</p><span className="contact-name">{data.contactName}</span><div className="contact-actions">{data.contactPhone && <><a href={`tel:${data.contactPhone}`}><Navigation size={15}/> Llamar</a><a href={`https://wa.me/${data.contactPhone.replace(/\D/g, '')}`} target="_blank" rel="noreferrer"><MessageIcon/> WhatsApp</a></>}{data.contactEmail && <a href={`mailto:${data.contactEmail}`}><Mail size={15}/> Escribir un email</a>}</div></div></section>;
-}
-function MessageIcon() { return <Send size={14}/>; }
-
 function Footer({ data }) {
   const [musicOn, setMusicOn] = useState(false);
   return <footer className="site-footer"><div className="footer-top"><a className="footer-monogram" href="#inicio">{data.shortNames}</a><div className="footer-names">{data.names}<small>{data.dateLabel}</small></div><a className="back-top" href="#inicio">Volver arriba <ArrowUp size={14}/></a></div><div className="footer-bottom"><span>HECHO CON AMOR · {new Date().getFullYear()}</span><div className="footer-controls">{data.musicUrl && <button onClick={() => { const audio = document.getElementById('ambient-audio'); if (musicOn) audio.pause(); else audio.play(); setMusicOn(!musicOn); }} aria-label={musicOn ? 'Desactivar música' : 'Activar música'}>{musicOn ? <Pause size={13}/> : <Volume2 size={14}/>} Música {musicOn ? 'activada' : 'opcional'}</button>}<a href="/admin" className="admin-link">Acceso privado</a></div><span>CON TODO NUESTRO CARIÑO</span></div>{data.musicUrl && <audio id="ambient-audio" src={data.musicUrl} loop/>}</footer>;
@@ -240,7 +235,7 @@ function Footer({ data }) {
 
 function MainSite({ data }) {
   useReveal();
-  return <><EnvelopeIntro data={data}/><Header names={data.names}/><main><Hero data={data} onDiscover={() => document.getElementById('bienvenida')?.scrollIntoView({ behavior: 'smooth' })}/><Intro data={data}/><Story data={data}/><WeddingDay data={data}/><Location data={data.ceremony}/><DressCode data={data}/><Gifts data={data}/><Gallery images={data.gallery}/><RSVP data={data}/><Songs/><FAQ data={data.faq}/><Contact data={data}/></main><Footer data={data}/></>;
+  return <><EnvelopeIntro data={data}/><Header names={data.names}/><main><Hero data={data} onDiscover={() => document.getElementById('bienvenida')?.scrollIntoView({ behavior: 'smooth' })}/><Intro data={data}/><Story data={data}/><WeddingDay data={data}/><Location data={data.ceremony}/><DressCode data={data}/><Gifts data={data}/><Gallery images={data.gallery}/><RSVP data={data}/><Songs/><FAQ data={data.faq}/></main><Footer data={data}/></>;
 }
 
 function Admin({ data, onUpdate }) {
@@ -304,8 +299,7 @@ const fieldNames = {
   story: 'Nuestra historia', gallery: 'Galería de fotografías (URL)', title: 'Título', text: 'Texto', icon: 'Icono',
   dressCode: 'Código de vestimenta', dressDescription: 'Descripción de vestimenta', colors: 'Colores recomendados (hex)',
   avoidColors: 'Colores a evitar', giftMessage: 'Mensaje de regalos', giftLink: 'Enlace a lista de regalos', iban: 'IBAN (opcional)',
-  faq: 'Preguntas frecuentes', question: 'Pregunta', answer: 'Respuesta', contactName: 'Persona de contacto', contactPhone: 'Teléfono / WhatsApp',
-  contactEmail: 'Email de contacto', musicUrl: 'Audio ambiental (URL)', imageAlt: 'Texto alternativo'
+  faq: 'Preguntas frecuentes', question: 'Pregunta', answer: 'Respuesta', musicUrl: 'Audio ambiental (URL)', imageAlt: 'Texto alternativo'
 };
 function displayFieldName(key) { return fieldNames[key] || key.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase()); }
 function updateNested(source, path, value) {

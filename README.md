@@ -32,7 +32,7 @@ Las respuestas RSVP y las canciones son insertables por invitados anónimos, per
 
 ## Personalización
 
-El contenido inicial está en `src/wedding.js` y sirve como muestra de diseño. Sustituye nombres, fecha, lugares, textos, imágenes y datos de contacto. Para producción, guarda una vez los cambios desde `/admin`: la web prioriza entonces la configuración de Supabase. Los campos `iban`, `giftLink`, `contactPhone` y `musicUrl` están vacíos intencionalmente: no se inventan datos sensibles. Al subir fotos desde el panel, copia la URL generada al campo correspondiente del editor JSON.
+El contenido inicial está en `src/wedding.js` y sirve como muestra de diseño. Sustituye nombres, fecha, lugares, textos e imágenes. Para producción, guarda una vez los cambios desde `/admin`: la web prioriza entonces la configuración de Supabase. Los campos `iban`, `giftLink` y `musicUrl` están vacíos intencionalmente: no se inventan datos sensibles. Al subir fotos desde el panel, copia la URL generada al campo correspondiente del editor JSON.
 
 El formulario RSVP recoge acompañantes, alergias, preferencias dietéticas, necesidades alimentarias, transporte y comentarios. Los datos se validan en cliente y tienen límites adicionales en la base de datos. Para requisitos regulatorios específicos, añade aviso de privacidad y política de retención apropiados al proyecto.
 
